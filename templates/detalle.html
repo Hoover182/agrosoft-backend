@@ -1,0 +1,402 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<!-- Boton volver -->
+<div class="d-flex align-items-center gap-3 mb-3">
+  <a href="/enfermedades/" class="btn btn-outline-success">← Volver al catalogo</a>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="/inicio/" class="text-success">Inicio</a></li>
+      <li class="breadcrumb-item"><a href="/enfermedades/" class="text-success">Enfermedades</a></li>
+      <li class="breadcrumb-item active">{{ enfermedad.nombre }}</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- Header principal -->
+<div class="p-4 rounded text-white mb-4" style="background:linear-gradient(135deg,#1b5e20,#2e7d33);">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h2 class="fw-bold mb-1">{{ enfermedad.nombre }}</h2>
+      <p class="mb-2" style="opacity:0.85;font-style:italic;">Nombre cientifico: por clasificar</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <span class="badge bg-white text-success fs-6">🌱 {{ enfermedad.planta }}</span>
+        <span class="badge bg-danger fs-6">🍄 {{ enfermedad.tipo }}</span>
+        <span class="badge bg-warning text-dark fs-6">⚠️ {{ enfermedad.severidad }}</span>
+      </div>
+    </div>
+    <div class="col-md-4 text-center">
+      <div style="font-size:80px;">
+        {% if enfermedad.tipo == "Hongo" %}🍄
+        {% elif enfermedad.tipo == "Plaga" %}🐛
+        {% elif enfermedad.tipo == "Virus" %}🦠
+        {% else %}🔬{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Alerta de clima -->
+{% if clima.humedad > 80 %}
+<div class="alert alert-danger mb-4">
+  <strong>⚠️ Alerta climatica:</strong> La humedad actual en Girardot es {{ clima.humedad }}% — condiciones favorables para el desarrollo de esta enfermedad. Se recomienda revision inmediata de los cultivos.
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-md-8">
+
+    <!-- Descripcion -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        📖 Descripcion completa
+      </div>
+      <div class="card-body">
+        <p class="mb-0" style="font-size:15px;line-height:1.8;">{{ enfermedad.descripcion }}</p>
+        {% if enfermedad.tipo == "Hongo" %}
+        <hr>
+        <p class="mb-0 text-muted" style="font-size:13px;">
+          <strong>¿Como se propaga?</strong> Los hongos se propagan principalmente a traves de esporas que viajan con el viento, el agua de lluvia y herramientas de trabajo contaminadas. En el clima calido y humedo de Girardot las condiciones son ideales para su desarrollo entre abril y noviembre.
+        </p>
+        {% elif enfermedad.tipo == "Plaga" %}
+        <hr>
+        <p class="mb-0 text-muted" style="font-size:13px;">
+          <strong>¿Como se propaga?</strong> Las plagas se desplazan volando o caminando entre plantas. En Girardot el clima calido (30-38°C) acelera su ciclo de vida y reproduccion, especialmente en epocas secas de enero, febrero, julio y agosto.
+        </p>
+        {% elif enfermedad.tipo == "Virus" %}
+        <hr>
+        <p class="mb-0 text-muted" style="font-size:13px;">
+          <strong>¿Como se propaga?</strong> Los virus se transmiten principalmente a traves de insectos vectores como la mosca blanca y el afido. Una vez infectada la planta no tiene cura, por lo que la prevencion es fundamental.
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Sintomas visuales -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        🔍 Sintomas visuales — Como identificarla
+      </div>
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-md-4">
+            <div class="p-3 rounded text-center" style="background:#fff3cd;">
+              <div style="font-size:32px;">🍃</div>
+              <h6 class="fw-bold mt-2">En las hojas</h6>
+              {% if enfermedad.tipo == "Hongo" %}
+              <p class="small mb-0">Manchas oscuras, amarillas o necroticas. Bordes irregulares. Polvo blanquecino en el haz o el enves.</p>
+              {% elif enfermedad.tipo == "Plaga" %}
+              <p class="small mb-0">Perforaciones, mordeduras, enrollamiento o deformaciones. Presencia de insectos o excrementos.</p>
+              {% else %}
+              <p class="small mb-0">Mosaico de colores verde claro y oscuro. Deformacion y arrugamiento del tejido foliar.</p>
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 rounded text-center" style="background:#d1ecf1;">
+              <div style="font-size:32px;">🌸</div>
+              <h6 class="fw-bold mt-2">En flores y frutos</h6>
+              {% if enfermedad.tipo == "Hongo" %}
+              <p class="small mb-0">Pudricion, manchas negras o marrones. Caida prematura. Olor fermentado.</p>
+              {% elif enfermedad.tipo == "Plaga" %}
+              <p class="small mb-0">Cicatrices, deformaciones, oviposicion visible. Frutos caidos prematuramente.</p>
+              {% else %}
+              <p class="small mb-0">Frutos deformes, de menor tamaño y calidad. Reduccion en la produccion.</p>
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 rounded text-center" style="background:#d4edda;">
+              <div style="font-size:32px;">🌿</div>
+              <h6 class="fw-bold mt-2">En tallo y raiz</h6>
+              {% if enfermedad.tipo == "Hongo" %}
+              <p class="small mb-0">Lesiones oscuras en la base. Pudricion de raices. Marchitamiento general de la planta.</p>
+              {% elif enfermedad.tipo == "Plaga" %}
+              <p class="small mb-0">Tunneles o galerías en el interior. Serrín o excrementos en la base.</p>
+              {% else %}
+              <p class="small mb-0">Crecimiento atrofiado. Internudos cortos. Raices con desarrollo anormal.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Causas -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        ⚡ Causas y factores de riesgo
+      </div>
+      <div class="card-body">
+        <p style="font-size:15px;line-height:1.8;">{{ enfermedad.causas }}</p>
+        <hr>
+        <h6 class="fw-bold">🌡️ Condiciones climaticas de riesgo en Girardot:</h6>
+        <div class="row g-2 mt-1">
+          <div class="col-md-4">
+            <div class="p-2 rounded text-center border border-danger">
+              <strong class="text-danger">Temperatura</strong><br>
+              {% if enfermedad.tipo == "Hongo" %}
+              <span>25 - 30°C</span>
+              {% elif enfermedad.tipo == "Plaga" %}
+              <span>28 - 38°C</span>
+              {% else %}
+              <span>20 - 35°C</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-2 rounded text-center border border-primary">
+              <strong class="text-primary">Humedad</strong><br>
+              {% if enfermedad.tipo == "Hongo" %}
+              <span>Mayor al 80%</span>
+              {% elif enfermedad.tipo == "Plaga" %}
+              <span>Menor al 60%</span>
+              {% else %}
+              <span>Variable</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-2 rounded text-center border border-warning">
+              <strong class="text-warning">Epoca critica</strong><br>
+              {% if enfermedad.tipo == "Hongo" %}
+              <span>Abr, May, Oct, Nov</span>
+              {% elif enfermedad.tipo == "Plaga" %}
+              <span>Ene, Feb, Jul, Ago</span>
+              {% else %}
+              <span>Todo el año</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soluciones -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        ✅ Soluciones y manejo integrado
+      </div>
+      <div class="card-body">
+        <p style="font-size:15px;line-height:1.8;">{{ enfermedad.soluciones }}</p>
+        <hr>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="p-3 rounded" style="background:#d4edda;">
+              <h6 class="fw-bold text-success">🌱 Control cultural</h6>
+              <ul class="small mb-0">
+                <li>Poda de partes afectadas</li>
+                <li>Eliminacion de residuos</li>
+                <li>Rotacion de cultivos</li>
+                <li>Mejora del drenaje</li>
+                <li>Densidad de siembra adecuada</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 rounded" style="background:#cce5ff;">
+              <h6 class="fw-bold text-primary">🔬 Control biologico</h6>
+              <ul class="small mb-0">
+                <li>Uso de enemigos naturales</li>
+                <li>Hongos entomopatogenos</li>
+                <li>Bacillus thuringiensis</li>
+                <li>Trichoderma spp.</li>
+                <li>Conservar biodiversidad</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 rounded" style="background:#fff3cd;">
+              <h6 class="fw-bold text-warning">⚗️ Control quimico</h6>
+              <ul class="small mb-0">
+                <li>Aplicar segun diagnostico</li>
+                <li>Respetar dosis tecnicas</li>
+                <li>Rotar principios activos</li>
+                <li>Usar EPP completo</li>
+                <li>Respetar periodo carencia</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productos recomendados -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        💊 Productos recomendados
+      </div>
+      <div class="card-body">
+        <p style="font-size:15px;line-height:1.8;"><strong>{{ enfermedad.productos }}</strong></p>
+        <hr>
+        <div class="alert alert-warning">
+          <strong>⚠️ Importante:</strong> Siempre consulte con un Ingeniero Agronomo o tecnico del ICA antes de aplicar productos quimicos. Use equipo de proteccion personal (EPP): guantes, gafas, overol y mascarilla. Respete los periodos de carencia antes de la cosecha.
+        </div>
+        <a href="/productos/" class="btn btn-outline-success">Ver catalogo completo de productos →</a>
+      </div>
+    </div>
+
+    <!-- Prevencion -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        🛡️ Medidas de prevencion
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h6 class="fw-bold">Antes de la siembra:</h6>
+            <ul>
+              <li>Usar semillas y material vegetal certificado</li>
+              <li>Analisis de suelo previo</li>
+              <li>Preparacion adecuada del terreno</li>
+              <li>Seleccionar variedades resistentes</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold">Durante el cultivo:</h6>
+            <ul>
+              <li>Monitoreo semanal de los cultivos</li>
+              <li>Aplicaciones preventivas en epoca de riesgo</li>
+              <li>Mantener registros de aplicaciones</li>
+              <li>Capacitacion continua del agricultor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impacto economico -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        💰 Impacto economico en Girardot
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4 text-center">
+            <div class="p-3 rounded border">
+              <h4 class="fw-bold text-danger">
+                {% if enfermedad.severidad == "Grave" %}30-80%
+                {% elif enfermedad.severidad == "Moderado" %}15-40%
+                {% else %}5-15%{% endif %}
+              </h4>
+              <p class="mb-0 small">Perdida potencial de cosecha</p>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="p-3 rounded border">
+              <h4 class="fw-bold text-warning">
+                {% if enfermedad.severidad == "Grave" %}Alto
+                {% elif enfermedad.severidad == "Moderado" %}Medio
+                {% else %}Bajo{% endif %}
+              </h4>
+              <p class="mb-0 small">Nivel de impacto</p>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="p-3 rounded border">
+              <h4 class="fw-bold text-success">
+                {% if enfermedad.severidad == "Grave" %}Inmediata
+                {% elif enfermedad.severidad == "Moderado" %}Urgente
+                {% else %}Preventiva{% endif %}
+              </h4>
+              <p class="mb-0 small">Atencion requerida</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-md-4">
+
+    <!-- Resumen -->
+    <div class="card shadow-sm mb-3" style="background:#f0f7f1;">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        📊 Resumen tecnico
+      </div>
+      <div class="card-body">
+        <table class="table table-sm mb-0">
+          <tr><td class="fw-bold">🌿 Planta:</td><td>{{ enfermedad.planta }}</td></tr>
+          <tr><td class="fw-bold">🍄 Tipo:</td><td><span class="badge bg-success">{{ enfermedad.tipo }}</span></td></tr>
+          <tr><td class="fw-bold">⚠️ Severidad:</td><td><span class="badge bg-danger">{{ enfermedad.severidad }}</span></td></tr>
+          <tr><td class="fw-bold">📍 Zona:</td><td>Girardot, Cund.</td></tr>
+          <tr>
+            <td class="fw-bold">🌡️ Clima actual:</td>
+            <td>{{ clima.temperatura }}°C / {{ clima.humedad }}%HR</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Acciones rapidas -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        ⚡ Acciones rapidas
+      </div>
+      <div class="card-body p-2">
+        <a href="/analisis/" class="btn btn-outline-success w-100 mb-2 text-start">
+          🔬 Analizar mi cultivo
+        </a>
+        <a href="/deteccion/" class="btn btn-outline-success w-100 mb-2 text-start">
+          📷 Subir foto para analisis
+        </a>
+        <a href="/productos/" class="btn btn-outline-success w-100 mb-2 text-start">
+          💊 Ver productos para esta enfermedad
+        </a>
+        <a href="/calendario/" class="btn btn-outline-success w-100 text-start">
+          📅 Ver calendario de riesgo
+        </a>
+      </div>
+    </div>
+
+    <!-- Clima actual -->
+    <div class="card shadow-sm mb-3" style="background:#1b5e20;color:white;">
+      <div class="card-body text-center">
+        <div style="font-size:40px;">{{ clima.icono }}</div>
+        <h4 class="fw-bold">{{ clima.temperatura }}°C</h4>
+        <p class="mb-1">{{ clima.descripcion }}</p>
+        <p class="mb-1">💧 Humedad: {{ clima.humedad }}%</p>
+        <p class="mb-0 small" style="opacity:0.8;">📅 {{ clima.fecha }}</p>
+      </div>
+    </div>
+
+    <!-- Enfermedades relacionadas -->
+    {% if relacionadas %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        🔗 Enfermedades relacionadas
+      </div>
+      <div class="card-body p-2">
+        {% for r in relacionadas %}
+        <a href="/enfermedades/{{ r.pk }}/" class="text-decoration-none">
+          <div class="p-2 mb-1 rounded" style="background:#f8f9fa;cursor:pointer;"
+               onmouseover="this.style.background='#e8f5e9'"
+               onmouseout="this.style.background='#f8f9fa'">
+            <p class="fw-bold mb-0 small">{{ r.nombre }}</p>
+            <small class="text-muted">{{ r.planta }} — {{ r.tipo }}</small>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Consejo del dia -->
+    <div class="card shadow-sm" style="background:#fff3cd;">
+      <div class="card-body">
+        <h6 class="fw-bold">💡 Consejo tecnico</h6>
+        {% if enfermedad.tipo == "Hongo" %}
+        <p class="small mb-0">En Girardot, aplique fungicidas preventivos antes de la temporada de lluvias (abril y octubre). Revise sus cultivos cada 8 dias durante epocas humedas. La deteccion temprana puede salvar hasta el 90% de su cosecha.</p>
+        {% elif enfermedad.tipo == "Plaga" %}
+        <p class="small mb-0">Instale trampas de monitoreo en sus cultivos y registre las capturas semanalmente. En Girardot, las plagas se intensifican en temporada seca. Prefiera el control biologico antes del quimico.</p>
+        {% else %}
+        <p class="small mb-0">Los virus no tienen cura, por eso la prevencion es todo. Use material de siembra certificado, controle los insectos vectores y elimine plantas enfermas inmediatamente para evitar la propagacion.</p>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

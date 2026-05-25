@@ -1,0 +1,166 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<!-- Banner bienvenida -->
+<div class="p-4 rounded text-white mb-4" style="background:#2e7d33;">
+  <h2 class="fw-bold">Bienvenido a AgroSoft! 🌾</h2>
+  <p class="mb-0">Sistema de enfermedades — Girardot, Cundinamarca</p>
+</div>
+
+<!-- Clima real -->
+<div class="card shadow-sm mb-4" style="background:#1b5e20;color:white;">
+  <div class="card-body">
+    <div class="row align-items-center">
+      <div class="col-md-3 text-center">
+        <div style="font-size:48px;">{{ clima.icono }}</div>
+        <h2 class="fw-bold mb-0">{{ clima.temperatura }}°C</h2>
+        <p class="mb-0">{{ clima.descripcion }}</p>
+      </div>
+      <div class="col-md-5">
+        <h5 class="fw-bold">📍 Girardot, Cundinamarca</h5>
+        <p class="mb-1">💧 Humedad: <strong>{{ clima.humedad }}%</strong></p>
+        <p class="mb-1">💨 Viento: <strong>{{ clima.viento }} km/h</strong></p>
+        <p class="mb-0">📅 {{ clima.fecha }} — 🕐 {{ clima.hora }}</p>
+      </div>
+      <div class="col-md-4">
+        {% for alerta in clima.alertas %}
+        <div class="alert alert-{{ alerta.tipo }} mb-1 py-2">{{ alerta.msg }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Estadisticas clickeables -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <a href="/enfermedades/" class="text-decoration-none">
+      <div class="card shadow-sm text-center p-3 border-start border-success border-4 h-100" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <h2 class="fw-bold text-success">{{ enfermedades.count }}</h2>
+        <p class="text-muted mb-0">🌿 Enfermedades</p>
+        <small class="text-success">Ver catalogo →</small>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="/usuarios/" class="text-decoration-none">
+      <div class="card shadow-sm text-center p-3 border-start border-primary border-4 h-100" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <h2 class="fw-bold text-primary">{{ usuarios.count }}</h2>
+        <p class="text-muted mb-0">👥 Usuarios</p>
+        <small class="text-primary">Ver usuarios →</small>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="/reportes/" class="text-decoration-none">
+      <div class="card shadow-sm text-center p-3 border-start border-warning border-4 h-100" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <h2 class="fw-bold text-warning">{{ reportes.count }}</h2>
+        <p class="text-muted mb-0">📋 Reportes</p>
+        <small class="text-warning">Ver reportes →</small>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="/estadisticas/" class="text-decoration-none">
+      <div class="card shadow-sm text-center p-3 border-start border-danger border-4 h-100" style="cursor:pointer;transition:all 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <h2 class="fw-bold text-danger">8</h2>
+        <p class="text-muted mb-0">🌾 Cultivos de la zona</p>
+        <small class="text-danger">Ver estadisticas →</small>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Enfermedades clickeables + sidebar -->
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold text-white d-flex justify-content-between align-items-center" style="background:#2e7d33;">
+        <span>🔥 Enfermedades frecuentes en Girardot</span>
+        <a href="/enfermedades/" class="btn btn-outline-light btn-sm">Ver todas</a>
+      </div>
+      <div class="card-body p-2">
+        {% for e in enfermedades %}
+        <a href="/enfermedades/{{ e.pk }}/" class="text-decoration-none">
+          <div class="card mb-2 border-0" style="border-left:5px solid #d93636!important;border-left-width:5px!important;border-radius:8px;cursor:pointer;transition:all 0.2s;"
+               onmouseover="this.style.background='#f0f7f1';this.style.transform='translateX(4px)'"
+               onmouseout="this.style.background='white';this.style.transform='translateX(0)'">
+            <div class="card-body py-2 px-3" style="border-left:5px solid #d93636;border-radius:8px;">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <strong class="text-dark">{{ e.nombre }}</strong>
+                  <small class="text-muted ms-2">🌱 {{ e.planta }}</small>
+                </div>
+                <div>
+                  <span class="badge bg-success">{{ e.tipo }}</span>
+                  <span class="badge bg-danger ms-1">{{ e.severidad }}</span>
+                  <span class="text-success ms-2 fw-bold">›</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+
+    <!-- Accesos rapidos -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        ⚡ Accesos rapidos
+      </div>
+      <div class="card-body p-2">
+        <a href="/analisis/"     class="btn btn-outline-success w-100 mb-2 text-start">🔬 Analizar cultivo</a>
+        <a href="/deteccion/"    class="btn btn-outline-success w-100 mb-2 text-start">📷 Deteccion por imagen</a>
+        <a href="/productos/"    class="btn btn-outline-success w-100 mb-2 text-start">💊 Ver productos</a>
+        <a href="/calendario/"   class="btn btn-outline-success w-100 mb-2 text-start">📅 Calendario agricola</a>
+        <a href="/estadisticas/" class="btn btn-outline-success w-100 text-start">📊 Ver estadisticas</a>
+      </div>
+    </div>
+
+    <!-- Cultivos de la zona -->
+    <div class="card shadow-sm mb-3" style="background:#f0f7f1;">
+      <div class="card-body">
+        <h6 class="fw-bold">🌾 Cultivos de la zona</h6>
+        <div class="d-flex flex-wrap gap-1">
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🥭 Mango</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🍋 Limon</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🌾 Sorgo</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🌽 Maiz</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🍅 Tomate</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🥑 Aguacate</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🍌 Platano</a>
+          <a href="/analisis/" class="badge bg-success text-decoration-none">🌿 Yuca</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ultimos reportes -->
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        📋 Ultimos reportes
+      </div>
+      <div class="card-body p-2">
+        {% for r in reportes|slice:":3" %}
+        <a href="/reportes/" class="text-decoration-none">
+          <div class="d-flex align-items-center p-2 mb-1 rounded" style="background:#f8f9fa;cursor:pointer;"
+               onmouseover="this.style.background='#e8f5e9'"
+               onmouseout="this.style.background='#f8f9fa'">
+            <div style="width:8px;height:8px;background:#2e7d33;border-radius:50%;margin-right:10px;flex-shrink:0;"></div>
+            <div>
+              <p class="mb-0 fw-bold" style="font-size:12px;">{{ r.titulo }}</p>
+              <small class="text-muted">{{ r.cultivo }} — {{ r.resultado }}</small>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+        <a href="/reportes/" class="btn btn-outline-success btn-sm w-100 mt-2">Ver todos los reportes →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

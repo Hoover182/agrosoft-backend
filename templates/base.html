@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AgroSoft</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .navbar { background-color: #2e7d33; }
+    body { font-family: Arial, sans-serif; }
+  </style>
+</head>
+<body class="bg-light">
+  {% if request.session.rol %}
+  <nav class="navbar navbar-dark py-2">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-bold" href="/inicio/">🌱 AgroSoft</a>
+      <div class="d-flex gap-1 flex-wrap">
+        <a href="/inicio/"        class="btn btn-outline-light btn-sm">🏠 Inicio</a>
+        <a href="/enfermedades/"  class="btn btn-outline-light btn-sm">🌿 Enfermedades</a>
+        <a href="/analisis/"      class="btn btn-outline-light btn-sm">🔬 Analisis</a>
+        <a href="/deteccion/"     class="btn btn-outline-light btn-sm">📷 Deteccion</a>
+        <a href="/reportes/"      class="btn btn-outline-light btn-sm">📋 Reportes</a>
+        <a href="/estadisticas/"  class="btn btn-outline-light btn-sm">📊 Estadisticas</a>
+        <a href="/productos/"     class="btn btn-outline-light btn-sm">💊 Productos</a>
+        <a href="/calendario/"    class="btn btn-outline-light btn-sm">📅 Calendario</a>
+        {% if request.session.rol == "avanzado" or request.session.rol == "admin" %}
+        <a href="/agregar/"       class="btn btn-outline-light btn-sm">➕ Agregar</a>
+        {% endif %}
+        {% if request.session.rol == "admin" %}
+        <a href="/usuarios/"      class="btn btn-outline-light btn-sm">👥 Usuarios</a>
+        <a href="/admin/"         class="btn btn-outline-light btn-sm">⚙️ BD</a>
+        {% endif %}
+        {% if request.session.rol == "admin" %}
+        <span class="badge bg-danger d-flex align-items-center">🔴 Admin</span>
+        {% elif request.session.rol == "avanzado" %}
+        <span class="badge bg-warning text-dark d-flex align-items-center">🟡 Avanzado</span>
+        {% else %}
+        <span class="badge bg-success d-flex align-items-center">🟢 Basico</span>
+        {% endif %}
+        <a href="/logout/" class="btn btn-danger btn-sm">🚪 Salir</a>
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+  <div class="container-fluid px-4 py-3">
+    {% block content %}{% endblock %}
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

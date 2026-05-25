@@ -1,0 +1,58 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h3 class="fw-bold mb-2">📅 Calendario Agricola</h3>
+<p class="text-muted mb-4">Epocas de siembra y riesgo de enfermedades — Girardot, Cundinamarca</p>
+<div class="row g-3">
+  {% for m in meses %}
+  <div class="col-md-3">
+    <div class="card shadow-sm {% if forloop.counter0 == mes_actual %}border border-success border-3{% endif %}">
+      <div class="card-header fw-bold text-center
+        {% if m.riesgo == 'Alto' %}bg-danger text-white
+        {% elif m.riesgo == 'Medio' %}bg-warning text-dark
+        {% else %}bg-success text-white{% endif %}">
+        {{ m.icon }} {{ m.mes }}
+        {% if forloop.counter0 == mes_actual %}
+        <span class="badge bg-white text-success ms-1">← Hoy</span>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <p class="mb-1"><strong>🌧️ Lluvias:</strong> {{ m.lluvias }}</p>
+        <p class="mb-1"><strong>⚠️ Riesgo:</strong>
+          <span class="badge {% if m.riesgo == 'Alto' %}bg-danger{% elif m.riesgo == 'Medio' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+            {{ m.riesgo }}
+          </span>
+        </p>
+        <p class="mb-0 small text-muted"><strong>🌾</strong> {{ m.cultivos }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-md-4">
+    <div class="card shadow-sm border-start border-danger border-4">
+      <div class="card-body">
+        <h6 class="fw-bold text-danger">🔴 Meses de Alto Riesgo</h6>
+        <p class="mb-0">Abril, Mayo, Octubre, Noviembre — Lluvias intensas. Maxima vigilancia en hongos como Antracnosis y Sigatoka negra.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm border-start border-warning border-4">
+      <div class="card-body">
+        <h6 class="fw-bold text-warning">🟠 Meses de Riesgo Medio</h6>
+        <p class="mb-0">Marzo, Junio, Septiembre, Diciembre — Inicio de lluvias. Monitorear Gusano cogollero en Maiz y Sorgo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm border-start border-success border-4">
+      <div class="card-body">
+        <h6 class="fw-bold text-success">🟢 Meses de Bajo Riesgo</h6>
+        <p class="mb-0">Enero, Febrero, Julio, Agosto — Clima seco. Ideal para cosechas y aplicaciones preventivas de fungicidas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

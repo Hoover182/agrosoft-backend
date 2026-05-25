@@ -1,0 +1,50 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">👥 Gestion de Usuarios</h3>
+  <a href="/agregar-usuario/" class="btn text-white fw-bold" style="background:#d93636;">➕ Nuevo Usuario</a>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead style="background:#d93636;color:white;">
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in usuarios %}
+        <tr>
+          <td><strong>{{ u.nombre }}</strong></td>
+          <td>{{ u.correo }}</td>
+          <td>
+            {% if u.rol == "Admin" %}
+              <span class="badge bg-danger">{{ u.rol }}</span>
+            {% elif u.rol == "Avanzado" %}
+              <span class="badge bg-warning text-dark">{{ u.rol }}</span>
+            {% else %}
+              <span class="badge bg-success">{{ u.rol }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if u.activo %}
+              <span class="badge bg-success">Activo</span>
+            {% else %}
+              <span class="badge bg-secondary">Inactivo</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="#" class="btn btn-sm btn-outline-success">Editar</a>
+            <a href="#" class="btn btn-sm btn-outline-danger">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

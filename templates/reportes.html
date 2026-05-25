@@ -1,0 +1,40 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h3 class="fw-bold mb-2">📋 Mis Reportes</h3>
+<p class="text-muted mb-4">📍 Cultivos analizados en Girardot</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3 border-start border-success border-4">
+      <h2 class="fw-bold text-success">{{ reportes.count }}</h2>
+      <p class="text-muted mb-0">Total reportes</p>
+    </div>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+    Historial de analisis
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead style="background:#f0f7f1;">
+        <tr>
+          <th>Titulo</th>
+          <th>Cultivo</th>
+          <th>Resultado</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reportes %}
+        <tr>
+          <td><strong>{{ r.titulo }}</strong></td>
+          <td>{{ r.cultivo }}</td>
+          <td><span class="badge bg-success">{{ r.resultado }}</span></td>
+          <td>{{ r.fecha|date:"d M Y" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

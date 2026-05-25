@@ -1,0 +1,133 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h3 class="fw-bold mb-4">📊 Estadisticas del Sistema</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3 border-start border-danger border-4">
+      <h2 class="fw-bold text-danger">{{ total_hongos }}</h2>
+      <p class="mb-0">🍄 Enfermedades Hongo</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3 border-start border-purple border-4" style="border-left-color:#7b34b2!important;">
+      <h2 class="fw-bold" style="color:#7b34b2;">{{ total_plagas }}</h2>
+      <p class="mb-0">🐛 Enfermedades Plaga</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3 border-start border-warning border-4">
+      <h2 class="fw-bold text-warning">{{ total_virus }}</h2>
+      <p class="mb-0">🦠 Enfermedades Virus</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3 border-start border-success border-4">
+      <h2 class="fw-bold text-success">{{ total_rep }}</h2>
+      <p class="mb-0">📋 Reportes totales</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        📊 Distribucion por Tipo
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-bold">🍄 Hongos</span>
+            <span class="fw-bold text-danger">{{ total_hongos }}</span>
+          </div>
+          <div class="progress" style="height:20px;">
+            <div class="progress-bar bg-danger" style="width:{% widthratio total_hongos enfermedades.count 100 %}%;">
+              {% widthratio total_hongos enfermedades.count 100 %}%
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-bold">🐛 Plagas</span>
+            <span class="fw-bold" style="color:#7b34b2;">{{ total_plagas }}</span>
+          </div>
+          <div class="progress" style="height:20px;">
+            <div class="progress-bar" style="width:{% widthratio total_plagas enfermedades.count 100 %}%;background:#7b34b2;">
+              {% widthratio total_plagas enfermedades.count 100 %}%
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-bold">🦠 Virus</span>
+            <span class="fw-bold text-warning">{{ total_virus }}</span>
+          </div>
+          <div class="progress" style="height:20px;">
+            <div class="progress-bar bg-warning" style="width:{% widthratio total_virus enfermedades.count 100 %}%;">
+              {% widthratio total_virus enfermedades.count 100 %}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+        ⚠️ Distribucion por Severidad
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-bold">🔴 Grave</span>
+            <span class="fw-bold text-danger">{{ total_graves }}</span>
+          </div>
+          <div class="progress" style="height:20px;">
+            <div class="progress-bar bg-danger" style="width:{% widthratio total_graves enfermedades.count 100 %}%;">
+              {% widthratio total_graves enfermedades.count 100 %}%
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-bold">🟠 Moderado</span>
+            <span class="fw-bold text-warning">{{ total_mod }}</span>
+          </div>
+          <div class="progress" style="height:20px;">
+            <div class="progress-bar bg-warning" style="width:{% widthratio total_mod enfermedades.count 100 %}%;">
+              {% widthratio total_mod enfermedades.count 100 %}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header fw-bold text-white" style="background:#2e7d33;">
+    🌿 Todas las Enfermedades Registradas
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead style="background:#f0f7f1;">
+        <tr>
+          <th>#</th><th>Nombre</th><th>Planta</th><th>Tipo</th><th>Severidad</th><th>Accion</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in enfermedades %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ e.nombre }}</strong></td>
+          <td>{{ e.planta }}</td>
+          <td><span class="badge bg-success">{{ e.tipo }}</span></td>
+          <td><span class="badge bg-danger">{{ e.severidad }}</span></td>
+          <td><a href="/enfermedades/{{ e.pk }}/" class="btn btn-sm btn-outline-success">Ver</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

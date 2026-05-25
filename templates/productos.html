@@ -1,0 +1,44 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h3 class="fw-bold mb-2">💊 Catalogo de Productos</h3>
+<p class="text-muted mb-4">Fungicidas e insecticidas recomendados para los cultivos de Girardot</p>
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead style="background:#2e7d33;color:white;">
+        <tr>
+          <th>Producto</th>
+          <th>Tipo</th>
+          <th>Para</th>
+          <th>Cultivos</th>
+          <th>Dosis</th>
+          <th>Frecuencia</th>
+          <th>Precio aprox.</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in productos %}
+        <tr>
+          <td><strong>{{ p.nombre }}</strong><br><small class="text-muted">{{ p.marca }}</small></td>
+          <td>
+            {% if p.tipo == "Fungicida" %}
+            <span class="badge bg-danger">{{ p.tipo }}</span>
+            {% else %}
+            <span class="badge" style="background:#7b34b2;">{{ p.tipo }}</span>
+            {% endif %}
+          </td>
+          <td><span class="badge bg-success">{{ p.uso }}</span></td>
+          <td><small>{{ p.cultivos }}</small></td>
+          <td><code>{{ p.dosis }}</code></td>
+          <td><small>{{ p.frecuencia }}</small></td>
+          <td><small class="text-success fw-bold">{{ p.precio }}</small></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="alert alert-warning mt-4">
+  ⚠️ <strong>Importante:</strong> Siempre consulte con un tecnico agricola antes de aplicar productos. Use equipo de proteccion personal (EPP). Respete los periodos de carencia antes de la cosecha.
+</div>
+{% endblock %}
